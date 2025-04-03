@@ -1,1 +1,1 @@
-# Abaqus
+# This project deals with the python scripting of Abaqus. It aims to generate different geometries by programming.
