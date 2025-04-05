@@ -1,118 +1,210 @@
 # -*- coding: mbcs -*-
+"""
+2D Plate Uniaxial Tensile Test Simulation with Central Hole
+Script for ABAQUS/CAE
+"""
 
-
-import os
-from abaqus import *
-from abaqusConstants import *
-from interaction import * 
+# ======================
+# LOAD CONFIGURATION
+# ======================
 import json
 
+# Load parameters from JSON config file
 with open('config.json') as f:
     params = json.load(f)
 
-L = params['L'] # Length of rectangle (x-direction)
-H = params['H'] # Height of rectangle (y-direction)
-R0 = params['R0'] # Radius of circle
-E = params['E'] # Elastic modulus (Pa)
-nu = params['nu']  # Poisson's ratio
+# Geometry parameters
+L = params['L']  # [mm] Plate length in x-direction
+H = params['H']  # [mm] Plate height in y-direction
+R0 = params['R0']  # [mm] Central hole radius
 
-disp_factor = 0.01 # Displacement factor (0.1*H)
-mesh_frac = 0.05  # Mesh size fraction (1/100 of plate dimension)
+# Material parameters
+E = params['E']  # [Pa] Young's modulus
+nu = params['nu']  # [-] Poisson's ratio
 
-# Create model
-model = mdb.models['Model-1']
+# Alternative hardcoded parameters (for direct ABAQUS execution)
+L = 50
+H = 25
+R0 = 2
+E = 2e9
+nu = 0.25
 
-# Sketch and Part Creation
-sketch = model.ConstrainedSketch(name='__profile__', sheetSize=max(L,H)*2)
+# ======================
+# ABAQUS IMPORTS
+# ======================
+from abaqus import *
+from abaqusConstants import *
+from interaction import *
+
+# ======================
+# SIMULATION PARAMETERS
+# ======================
+disp_factor = 0.01  # Displacement factor (0.1*H)
+mesh_frac = 0.05  # Mesh size fraction (1/20 of plate dimension)
+
+# ======================
+# MODEL SETUP
+# ======================
+model = mdb.models['Model-1']  # Main model container
+
+# ======================
+# PART CREATION
+# ======================
+# Create sketch for plate with hole
+sketch = model.ConstrainedSketch(name='plate_profile', sheetSize=max(L,H)*2)
+
+# Draw rectangular plate
 sketch.rectangle(point1=(-L/2, H/2), point2=(L/2, -H/2))
+
+# Add central hole
 sketch.CircleByCenterPerimeter(center=(0.0, 0.0), point1=(R0, 0.0))
 
+# Create 2D planar part from sketch
 part = model.Part(
-    dimensionality=TWO_D_PLANAR, 
-    name='Part-1', 
+    dimensionality=TWO_D_PLANAR,  # 2D analysis
+    name='Plate',  # Changed from 'Part-1' for clarity
     type=DEFORMABLE_BODY
 )
-part.BaseShell(sketch=sketch)
-del model.sketches['__profile__']
+part.BaseShell(sketch=model.sketches['plate_profile'])
+del model.sketches['plate_profile']  # Clean up sketch
 
-# Material Properties
-material = model.Material(name='Material-1')
-material.Elastic(table=((E, nu), ))
+# ======================
+# MATERIAL DEFINITION
+# ======================
+material = model.Material(name='Test_Material')  # Changed from 'Material-1'
+material.Elastic(table=((E, nu), ))  # Linear elastic properties
 
-# Section Assignment
+# ======================
+# SECTION ASSIGNMENT
+# ======================
 model.HomogeneousSolidSection(
-    material='Material-1', 
-    name='Section-1', 
-    thickness=None
+    material='Test_Material',  # Using defined material
+    name='Plate_Section',  # Changed from 'Section-1'
+    thickness=None  # 2D plane stress/strain
 )
+
+# Create set for full plate (excluding hole)
 part.Set(
-    faces=part.faces.getSequenceFromMask(('[#1 ]', )), 
-    name='Set-1'
+    faces=part.faces.getSequenceFromMask(('[#1 ]', )),  # Original face selection
+    name='Full_Plate'  # Changed from 'Set-1'
 )
+
+# Assign section to plate
 part.SectionAssignment(
     offset=0.0, 
     offsetField='', 
     offsetType=MIDDLE_SURFACE, 
-    region=part.sets['Set-1'], 
-    sectionName='Section-1', 
+    region=part.sets['Full_Plate'],  # Applying to created set
+    sectionName='Plate_Section',  # Using defined section
     thicknessAssignment=FROM_SECTION
 )
 
-# Assembly
+# ======================
+# ASSEMBLY
+# ======================
 assembly = model.rootAssembly
-assembly.DatumCsysByDefault(CARTESIAN)
-assembly.Instance(dependent=ON, name='Part-1-1', part=part)
+assembly.DatumCsysByDefault(CARTESIAN)  # Default coordinate system
+assembly.Instance(dependent=ON, name='Plate_Instance', part=part)  # Changed from 'Part-1-1'
 
+# ======================
+# ANALYSIS STEP
+# ======================
+model.StaticStep(name='Tensile_Step', previous='Initial')  # Changed from 'Step-1'
+model.steps['Tensile_Step'].setValues(initialInc=0.1, maxInc=0.1)  # Increment control
+part_instance = assembly.instances['Plate_Instance']  # Get part instance
 
+# ======================
+# BOUNDARY CONDITIONS
+# ======================
+# Top edge coupling setup
+upper_edges = part_instance.edges.findAt(((0.0, H/2, 0.0), ))  # Find top edge
+rp_feature = assembly.ReferencePoint(point=(0.0, H/2, 0.0))  # Ref point at top center
+rp = assembly.referencePoints[rp_feature.id]  # Get reference point object
+rp_set = assembly.Set(name='Top_RP', referencePoints=(rp,))  # Changed from 'RP_Set'
 
+# Create surface from upper edge for coupling
+assembly.Surface(name='Top_Surface', side1Edges=upper_edges)  # Changed from 's_Surf-1'
 
-# Analysis Setup
-model.StaticStep(name='Step-1', previous='Initial')
-model.steps['Step-1'].setValues(initialInc=0.1, maxInc=0.1)
-part_instance = assembly.instances['Part-1-1']
-
-assembly.ReferencePoint(point=(0.0, H/2, 0.0))
-assembly.Set(name='m_Set-1', referencePoints=(
-    assembly.referencePoints[4], ))
-assembly.Surface(name='s_Surf-1', side1Edges=
-    assembly.instances['Part-1-1'].edges.getSequenceFromMask(
-    ('[#2 ]', ), ))
-model.Coupling(controlPoint=
-    assembly.sets['m_Set-1'], couplingType=KINEMATIC, 
-    influenceRadius=WHOLE_SURFACE, localCsys=None, name='Constraint-1', 
-    surface=assembly.surfaces['s_Surf-1'], u1=ON, u2=
-    ON, ur3=OFF)
-assembly.Set(name='Set-2', vertices=
-    assembly.instances['Part-1-1'].vertices.getSequenceFromMask(
-    ('[#8 ]', ), ))
-model.DisplacementBC(amplitude=UNSET, createStepName='Step-1', 
-    distributionType=UNIFORM, fieldName='', fixed=OFF, localCsys=None, name=
-    'BC-1', region=assembly.sets['Set-2'], u1=0.0, 
-    u2=0.0, ur3=UNSET)
-assembly.Set(edges=
-    assembly.instances['Part-1-1'].edges.getSequenceFromMask(
-    ('[#8 ]', ), ), name='Set-3')
-model.DisplacementBC(amplitude=UNSET, createStepName='Step-1', 
-    distributionType=UNIFORM, fieldName='', fixed=OFF, localCsys=None, name=
-    'BC-2', region=assembly.sets['Set-3'], u1=UNSET, 
-    u2=0.0, ur3=UNSET)
-assembly.Set(name='Set-4', referencePoints=(
-    assembly.referencePoints[4], ))
-model.DisplacementBC(amplitude=UNSET, createStepName='Step-1', 
-    distributionType=UNIFORM, fieldName='', fixed=OFF, localCsys=None, name=
-    'BC-3', region=assembly.sets['Set-4'], u1=UNSET, 
-    u2= disp_factor * H, ur3=UNSET)
-
-# Meshing with size as 1/100 of plate dimension
-# Partitioning
-yz_datum = part.DatumPlaneByPrincipalPlane(
-    offset=0.0, 
-    principalPlane=YZPLANE
+# Create kinematic coupling between RP and edge
+model.Coupling(
+    controlPoint=rp_set,
+    couplingType=KINEMATIC,
+    influenceRadius=WHOLE_SURFACE,
+    name='Top_Coupling',  # Changed from 'Coupling-1'
+    surface=assembly.surfaces['Top_Surface'],
+    u1=ON,  # Couple X-displacement
+    u2=ON,  # Couple Y-displacement
+    ur3=OFF  # Free rotation
 )
-xz_datum = part.DatumPlaneByPrincipalPlane(
-    offset=0.0, 
-    principalPlane=XZPLANE
+
+# Fixed corner at bottom left
+bottom_left_vertex = part_instance.vertices.findAt(((-L/2, -H/2, 0.0), ))
+assembly.Set(name='Fixed_Corner', vertices=bottom_left_vertex)  # Changed from 'Bottom_Left_Vertex'
+model.DisplacementBC(
+    name='Fix_Corner',
+    createStepName='Tensile_Step',
+    distributionType=UNIFORM, 
+    region=assembly.sets['Fixed_Corner'],
+    u1=0.0,  # Fix X-displacement
+    u2=0.0,  # Fix Y-displacement
+    ur3=UNSET  # Free rotation
 )
+
+# Roller support at bottom edge
+lower_edges = part_instance.edges.findAt(((0.0, -H/2, 0.0), ))
+assembly.Set(edges=lower_edges, name='Bottom_Edge')  # Changed from 'Low_Edge_Set'
+model.DisplacementBC(
+    name='Roller_Bottom',  # Changed from 'Roller_Down'
+    createStepName='Tensile_Step',
+    region=assembly.sets['Bottom_Edge'],
+    u1=UNSET,  # Free X-displacement
+    u2=0.0,    # Fix Y-displacement
+    ur3=UNSET  # Free rotation
+)
+
+# Applied displacement at top (via reference point)
+model.DisplacementBC(
+    name='Applied_Displacement',  # Changed from 'Roller_Up'
+    createStepName='Tensile_Step',
+    region=rp_set,  # Apply to reference point
+    u1=UNSET,  # Free X-displacement
+    u2=disp_factor * H,  # Applied displacement
+    ur3=UNSET  # Free rotation
+)
+
+# Side edge roller supports
+left_edges = part_instance.edges.findAt(((-L/2, 0.0, 0.0), ))
+right_edges = part_instance.edges.findAt(((L/2, 0.0, 0.0), ))
+
+assembly.Set(edges=left_edges, name='Left_Edge')
+assembly.Set(edges=right_edges, name='Right_Edge')
+
+model.DisplacementBC(
+    name='Roller_Left',
+    createStepName='Tensile_Step',
+    region=assembly.sets['Left_Edge'],
+    u1=0.0,   # Fix X-displacement
+    u2=UNSET, # Free Y-displacement
+    ur3=UNSET # Free rotation
+)
+
+model.DisplacementBC(
+    name='Roller_Right',
+    createStepName='Tensile_Step',
+    region=assembly.sets['Right_Edge'],
+    u1=0.0,   # Fix X-displacement
+    u2=UNSET, # Free Y-displacement
+    ur3=UNSET # Free rotation
+)
+
+# ======================
+# MESHING
+# ======================
+# Create partitioning planes
+yz_datum = part.DatumPlaneByPrincipalPlane(offset=0.0, principalPlane=YZPLANE)
+xz_datum = part.DatumPlaneByPrincipalPlane(offset=0.0, principalPlane=XZPLANE)
+
+# Partition faces for better meshing
 part.PartitionFaceByDatumPlane(
     datumPlane=part.datums[yz_datum.id],
     faces=part.faces.getSequenceFromMask(('[#1 ]', ))
@@ -121,23 +213,21 @@ part.PartitionFaceByDatumPlane(
     datumPlane=part.datums[xz_datum.id],
     faces=part.faces.getSequenceFromMask(('[#3 ]', ))
 )
+
+# Generate mesh
 mesh_size = min(L,H) * mesh_frac
-part.seedPart(
-    deviationFactor=0.1, 
-    minSizeFactor=0.1, 
-    size=mesh_size
-)
+part.seedPart(deviationFactor=0.1, minSizeFactor=0.1, size=mesh_size)
 part.generateMesh()
 
-# Job Submission
+# ======================
+# JOB SUBMISSION
+# ======================
 job = mdb.Job(
-    name='Job-1', 
+    name='Tensile_Test',  # Changed from 'Job-1'
     model='Model-1', 
     type=ANALYSIS, 
     memory=90, 
     memoryUnits=PERCENTAGE, 
-    numCpus=1, 
-    numGPUs=0, 
-    numThreadsPerMpiProcess=1
+    numCpus=1
 )
 job.submit(consistencyChecking=OFF)
