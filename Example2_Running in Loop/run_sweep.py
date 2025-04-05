@@ -4,6 +4,8 @@ import subprocess
 from datetime import datetime
 import shutil
 
+script_dir = os.path.dirname(os.path.abspath(__file__))
+os.chdir(script_dir)
 # =================================================================
 # 1. Parameter Sweep Configuration
 # =================================================================

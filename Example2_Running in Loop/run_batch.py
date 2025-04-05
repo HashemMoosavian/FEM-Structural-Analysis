@@ -3,6 +3,9 @@ import json
 import os
 from datetime import datetime
 
+script_dir = os.path.dirname(os.path.abspath(__file__))
+os.chdir(script_dir)
+
 # =================================================================
 # 1. Load Parameters from config.json
 # =================================================================
@@ -99,3 +102,22 @@ print(f"- Geometry: L={params['L']}, H={params['H']}, R0={params['R0']}")
 print(f"- Material: E={params['E']:.2e}, nu={params['nu']}")
 print(f"- Results: {len(rf2_data)} time steps recorded")
 print("="*50)
+
+
+
+# =================================================================
+# 5. Cleanup Temporary Files (ADD THIS)
+# =================================================================
+import glob
+
+files_to_delete = [
+    "Tensile_Test*",
+    "abaqus.rpy"
+]
+
+for pattern in files_to_delete:
+    for file_path in glob.glob(pattern):
+        try:
+            os.remove(file_path)
+        except Exception as e:
+            print(f"Failed to delete {file_path}: {e}")

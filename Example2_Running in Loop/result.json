@@ -2,7 +2,7 @@
     "simulation_parameters": {
         "L": 66.0,
         "H": 28.75,
-        "R0": 4.2,
+        "R0": 3.75,
         "E": 2000000000.0,
         "nu": 0.25,
         "disp_factor": 0.01,
@@ -55,7 +55,7 @@
         }
     ],
     "metadata": {
-        "timestamp": "2025-04-04 19:13:16",
+        "timestamp": "2025-04-04 19:23:51",
         "status": "success"
     }
 }

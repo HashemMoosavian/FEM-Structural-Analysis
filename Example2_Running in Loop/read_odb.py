@@ -6,18 +6,18 @@ import os
 current_dir = os.getcwd()
 
 # Specify the ODB file name (assuming it's in the current folder)
-odb_name = 'Job-1.odb'  # Replace with your ODB file name
+odb_name = 'Tensile_Test.odb'  # Replace with your ODB file name
 odb_path = os.path.join(current_dir, odb_name)
 
 # Open the ODB file
 odb = openOdb(path=odb_path)
 
 # Access the step by name
-step_name = 'Step-1'  # Replace 'Step-1' with your actual step name
+step_name = 'Tensile_Step'  # Replace 'Step-1' with your actual step name
 step = odb.steps[step_name]
 
 # Access the node set by name
-node_set_name = 'ASSEMBLY_CONSTRAINT-1_REFERENCE_POINT'
+node_set_name = 'ASSEMBLY_TOP_COUPLING_REFERENCE_POINT'
 node_set = odb.rootAssembly.nodeSets[node_set_name]
 
 # Initialize a list to store RF2 values for all time steps
