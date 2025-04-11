@@ -31,8 +31,11 @@ except Exception as e:
 # =================================================================
 # 2. Run Abaqus Simulation (plate_hole2D.py)
 # =================================================================
-abaqus_path = r"C:\SIMULIA\Commands\abaqus.bat"
-script_path = r"plate_hole2D.py"
+with open("executables.json") as f:
+    paths = json.load(f)
+abaqus_path = paths["abaqus"]
+script_path = paths["Main"]
+
 
 try:
     print("\nStarting Abaqus simulation...")

@@ -6,6 +6,12 @@ import shutil
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 os.chdir(script_dir)
+
+
+with open("executables.json") as f:
+    paths = json.load(f)
+python_exe = paths["python"]
+
 # =================================================================
 # 1. Parameter Sweep Configuration
 # =================================================================
@@ -22,7 +28,7 @@ base_config = {
 # =================================================================
 sweep_results = []
 backup_count = 0
-python_exe = r"C:\Users\moosavia\AppData\Local\Programs\Python\Python311\python.exe"
+
 # =================================================================
 # 3. Run Parameter Sweep
 # =================================================================
