@@ -14,20 +14,20 @@ with open('config.json') as f:
     params = json.load(f)
 
 # Geometry parameters
-L = params['L']  # [mm] Plate length in x-direction
-H = params['H']  # [mm] Plate height in y-direction
-R0 = params['R0']  # [mm] Central hole radius
+L = params['L']  #  Plate length in x-direction
+H = params['H']  #  Plate height in y-direction
+R0 = params['R0']  #  Central hole radius
 
 # Material parameters
-E = params['E']  # [Pa] Young's modulus
-nu = params['nu']  # [-] Poisson's ratio
+E = params['E']  #  Young's modulus
+nu = params['nu']  #  Poisson's ratio
 
 # Alternative hardcoded parameters (for direct ABAQUS execution)
-L = 50
-H = 25
-R0 = 2
-E = 2e9
-nu = 0.25
+# L = 50
+# H = 25
+# R0 = 2
+# E = 2e9
+# nu = 0.25
 
 # ======================
 # ABAQUS IMPORTS
@@ -39,7 +39,7 @@ from interaction import *
 # ======================
 # SIMULATION PARAMETERS
 # ======================
-disp_factor = 0.01  # Displacement factor (0.1*H)
+disp_factor = 0.01 * H  # Displacement factor 
 mesh_frac = 0.05  # Mesh size fraction (1/20 of plate dimension)
 
 # ======================
