@@ -17,7 +17,7 @@ with open('config.json') as f:
 L = params['L']  #  Plate length in x-direction
 H = params['H']  #  Plate height in y-direction
 R0 = params['R0']  #  Central hole radius
-
+d0 = params['d']
 # Material parameters
 E = params['E']  #  Young's modulus
 nu = params['nu']  #  Poisson's ratio
@@ -40,7 +40,7 @@ from interaction import *
 # ======================
 # SIMULATION PARAMETERS
 # ======================
-disp_factor = 0.01 * H  # Displacement factor 
+disp = 0.01 * H  # Displacement factor 
 mesh_frac = 0.05  # Mesh size fraction (1/20 of plate dimension)
 
 # ======================
@@ -191,7 +191,7 @@ model.DisplacementBC(
     createStepName='Tensile_Step',
     region=rp_set,
     u1=UNSET,  # Changed: Fix X to prevent rigid body motion
-    u2=disp_factor,  # Applied Y displacement
+    u2=disp,  # Applied Y displacement
     u3=UNSET,  # NEW: Fix Z
     ur1=0,
     ur2=0,

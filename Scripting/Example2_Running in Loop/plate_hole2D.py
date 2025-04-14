@@ -23,11 +23,11 @@ E = params['E']  #  Young's modulus
 nu = params['nu']  #  Poisson's ratio
 
 # Alternative hardcoded parameters (for direct ABAQUS execution)
-# L = 50
-# H = 25
-# R0 = 2
-# E = 2e9
-# nu = 0.25
+L = 50
+H = 25
+R0 = 2
+E = 2e9
+nu = 0.25
 
 # ======================
 # ABAQUS IMPORTS
@@ -39,7 +39,7 @@ from interaction import *
 # ======================
 # SIMULATION PARAMETERS
 # ======================
-disp_factor = 0.01 * H  # Displacement factor 
+disp = 0.01 * H  # Displacement factor 
 mesh_frac = 0.05  # Mesh size fraction (1/20 of plate dimension)
 
 # ======================
@@ -168,7 +168,7 @@ model.DisplacementBC(
     createStepName='Tensile_Step',
     region=rp_set,  # Apply to reference point
     u1=UNSET,  # Free X-displacement
-    u2=disp_factor * H,  # Applied displacement
+    u2=disp ,  # Applied displacement
     ur3=UNSET  # Free rotation
 )
 
