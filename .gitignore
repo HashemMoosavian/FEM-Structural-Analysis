@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+
+# Abaqus outputs and scratch files
+*.odb
+*.lck
+*.rpy
+*.rpy.*
+*.rec
+*.msg
+*.sta
+*.dat
+*.prt
+*.com
+*.sim
+*.ipm
+*.log
+*.mdl
+*.stt
+*.res
+*.abq
+*.pac
+*.sel
+*.023
+abaqus_acis.log
+
+# LaTeX build files
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
