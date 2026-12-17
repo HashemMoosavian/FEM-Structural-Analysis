@@ -8,10 +8,15 @@ Script for ABAQUS/CAE
 # LOAD CONFIGURATION
 # ======================
 import json
+import os
 
-# Load parameters from JSON config file
-with open('config.json') as f:
-    params = json.load(f)
+# Default parameters, used when the script is run directly in Abaqus/CAE without a config.json
+params = {'L': 50.0, 'H': 25.0, 'R0': 2.0, 'E': 2e9, 'nu': 0.25}
+
+# Values in config.json (written by run_batch.py / run_sweep.py) override the defaults
+if os.path.exists('config.json'):
+    with open('config.json') as f:
+        params.update(json.load(f))
 
 # Geometry parameters
 L = params['L']  # [mm] Plate length in x-direction
@@ -19,15 +24,8 @@ H = params['H']  # [mm] Plate height in y-direction
 R0 = params['R0']  # [mm] Central hole radius
 
 # Material parameters
-E = params['E']  # [Pa] Young's modulus
+E = params['E']  # Young's modulus (same units as in the original script)
 nu = params['nu']  # [-] Poisson's ratio
-
-# Alternative hardcoded parameters (for direct ABAQUS execution)
-L = 50
-H = 25
-R0 = 2
-E = 2e9
-nu = 0.25
 
 # ======================
 # ABAQUS IMPORTS

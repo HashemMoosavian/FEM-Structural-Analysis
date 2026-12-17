@@ -1,5 +1,5 @@
 {
-    "python": "C:/Users/moosavia/AppData/Local/Programs/Python/Python311/python.exe",
-    "abaqus": "C:/SIMULIA/Commands/abaqus.bat",
+    "python": "python",
+    "abaqus": "abaqus",
     "Main": "plate_hole2D.py"
 }
