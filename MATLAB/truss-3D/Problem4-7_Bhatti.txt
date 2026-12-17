@@ -1,0 +1,15 @@
+Coordinates of Nodes
+Node     x(m)       y        z          R         R2          P       teta1(degree) teta2(degree) teta3(degree) settlement(x) settlement(y) settlement(z)    
+1        0          0       10         0          0            3.162277660168380e+004       18.434948822922017     90          -71.565051177077990               0            0              0
+2        0          8       0          1          0            0       0             0            0               0            0              0
+3        6.9282     -4      0          1          0            0       0             0            0               0            0              0
+4        -6.9282    -4      0          1          0            0       0             0            0               0            0              0
+Member      first node     extreme node      A          E          alfa        tempruture       initial strain   
+1              1                4           15e-4       210e9        6.5e-6         0               0
+2              1                2           15e-4       210e9        6.5e-6         0               0 
+3              3                1           15e-4       210e9        6.5e-6         0               0
+If you have roller support
+If your support can move in the plane in the cartesian space with (ax+by+cz=d) equation first insert 1 then insert a,b,c(R2=1)
+Node      a      b      c        
+If your support can move along a line in the cartesian space you must have 2 plane (ax+by+cz=d) & (a'x+b'y+c'z=d') that has it's intersection is the line(R2=2)
+Node      a      b      c       a'       b'      c'

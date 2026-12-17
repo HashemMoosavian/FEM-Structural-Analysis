@@ -1,0 +1,11 @@
+Coordinates of Nodes
+Node     x       y       R1         R2         P       teta    settle(x)     settle(y)        
+1        -4      3       1          0          0         0           0           0
+2        0       3       1          0          0         0           0           0
+3        4       3       1          0          0         0           0           0
+4        0       0       0          0          20e3      -90         0           0
+Member      first node     extreme node      A          E          alfa        tempruture       initial strain   
+1              1                4           0.001       200e9       6.5e-6               0               0
+2              2                4           0.001       200e9       6.5e-6               0               0 
+3              3                4           0.001       200e9       6.5e-6               0               0
+R2 means angle of roller support              

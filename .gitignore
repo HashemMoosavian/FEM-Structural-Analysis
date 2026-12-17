@@ -35,3 +35,6 @@ abaqus_acis.log
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# MATLAB autosave
+*.asv

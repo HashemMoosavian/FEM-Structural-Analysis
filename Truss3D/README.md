@@ -10,7 +10,7 @@ node move in a plane or along a line), and solves either the static problem
 (displacements, member forces and stresses, support reactions) or the
 generalized eigenvalue problem for natural frequencies.
 
-[![Truss3D tests](https://github.com/HashemMoosavian/structural-mechanics/actions/workflows/truss3d-tests.yml/badge.svg)](https://github.com/HashemMoosavian/structural-mechanics/actions/workflows/truss3d-tests.yml)
+[![Truss3D tests](https://github.com/HashemMoosavian/FEM-Structural-Analysis/actions/workflows/truss3d-tests.yml/badge.svg)](https://github.com/HashemMoosavian/FEM-Structural-Analysis/actions/workflows/truss3d-tests.yml)
 
 ## Project layout
 

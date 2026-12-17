@@ -1,0 +1,11 @@
+Coordinates of Nodes
+Node     x       y        z          R         R2          P       teta1(degree) teta2(degree) teta3(degree)     Mx        My        Mz      settlement(x)  settlement(y)  settlement(z)    rotation(x)           rotation(y)           rotation(z)   
+1	        0	    0	     0      	1	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+2	        4	    0	     0          0 	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+3	        8  	    0	     0      	1	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+4	        4	    1	     0          0	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+Member      first node     extreme node  third node    A                    E             G          Ir(Imax )         Is(Imin)          J            qx       qy        qz
+1	                   1	                2	             4            5.71e-3 	 200E+9	    100e9         121.1e-6            8.16e-6      0.1729e-6           0        0          0
+2	                   2	                3	             4            5.71e-3 	 200E+9	    100e9         121.1e-6            8.16e-6      0.1729e-6           0        0          0
+3	                   2	                4	             1            4.94e-3 	 200E+9	    100e9         84.9e-6              7.2e-6        0.1421e-6           0        0          -100
+third node is selected to establishes the r-t plane, r is the principal axes in which the moment of inertia is maximum and t is member axis.

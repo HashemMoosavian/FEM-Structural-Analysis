@@ -1,0 +1,20 @@
+Coordinates of Nodes
+Node     x       y        z          R         R2          P       teta1(degree) teta2(degree) teta3(degree)     Mx        My        Mz      settlement(x)  settlement(y)  settlement(z)    rotation(x)           rotation(y)           rotation(z)   
+1	        0	    0	     0      	2	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+2	        0	    0	    144       0 	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+3	        120	   0	   144      	0	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+4	        0	    120	   144      0	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+5	        120	   120	  144      	0	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+6	        120	    120	     0      2	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+7	        0	    120	     0      	2	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+8	        120	    0	     0      	2	       0	       0    	       0	               0	               0	            0          0           0               0                     0                 0                    0                    	0                     	0
+Member      first node     extreme node  third node    A          E             G       Ir(Imax )       Is(Imin)          J            qx       qy        qz
+1	                   1	                2	             7            4 	 29E+6	    11.2e6         650            54             60           0        0          0
+2	                   6	                5	             8            4 	 29E+6	    11.2e6         650            54             60           0        0          0
+3	                   7	                4	             1            4 	 29E+6	    11.2e6         650            54             60           0        0          0
+4	                   8	                3	             6            4 	 29E+6	    11.2e6         650            54             60           0        0           0
+5	                   2	                3	             4            3.2 	 29E+6	    11.2e6         450            32             43           0       0        -0.1666666666667  
+6	                   3	                5	             2            3.2 	 29E+6	    11.2e6         450            32             43           0        0        -0.1666666666667
+7	                   4	                5	             3            3.2 	 29E+6	    11.2e6         450            32             43           0        0        -0.1666666666667
+8	                   2	                4	             3            3.2 	 29E+6	    11.2e6         450            32             43           0        0        -0.1666666666667
+third node is selected to establishes the r-t plane, r is the principal axes in which the moment of inertia is maximum and t is member axis.
