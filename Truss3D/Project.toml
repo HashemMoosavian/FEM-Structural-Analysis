@@ -1,7 +1,7 @@
 name = "TrussFEA"
 uuid = "8d5c3898-0e12-4de9-87f0-ffbc6f209054"
 authors = ["Hashem Moosavian"]
-version = "0.1.0"
+version = "0.2.0"
 
 [deps]
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"

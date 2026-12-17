@@ -1,0 +1,32 @@
+name: Truss3D tests
+
+on:
+  push:
+    paths:
+      - "Truss3D/**"
+      - ".github/workflows/truss3d-tests.yml"
+  pull_request:
+    paths:
+      - "Truss3D/**"
+      - ".github/workflows/truss3d-tests.yml"
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.6", "1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v2
+      - name: Run tests
+        run: julia --project=Truss3D -e 'using Pkg; Pkg.test()'
+      - name: Run examples
+        run: |
+          julia Truss3D/examples/72_bar_truss/run_example.jl
+          julia Truss3D/examples/72_bar_truss_static_load/run_example.jl
