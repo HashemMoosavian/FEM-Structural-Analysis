@@ -1,0 +1,16 @@
+Coordinates of Nodes
+Node     x          y        R1         R2         P         teta   M(CounterClockwise)    settle(x)     settle(y)       support rotation(CounterClockwise)     Hinge
+1          0          0         2           0           0           0           0                                 0           0                  0                                                       0
+2          0          2         0           0           0           0           0                                 0           0                  0                                                       0
+3          0          4         2           0           0           0           0                                 0           0                  0                                                       0
+4          2          2         4          90           0           0           0                                 0           0                  0                                                       0
+Member      first node     extreme node     A        I          E       qt(uniform load)               qs(axial)
+1                    1                  2                4e-2     4e-4   210e9        0                                     0
+2                    3                  2                4e-2     4e-4   210e9        0                                     0
+3                    2                  4                4e-2     4e-4   210e9        -10e3                               0
+If R1=0. there is no support in this node,
+If R1=1, this node has a fixed support,
+If R1=2, this node has a simple support
+If R1=3, this node has a roller support and R2 determines the angle of roller support with horizon (counterclockwise)
+If R1=4, this node has a free shear support and R2 determines the angle of shear free support with horizon (counterclockwise)             
+If  "Hinge=1", this node has is hinge  

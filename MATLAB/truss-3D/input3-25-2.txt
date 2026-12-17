@@ -1,0 +1,43 @@
+Coordinates of Nodes
+Node     x(in)       y        z          R         R2          P       teta1(degree) teta2(degree) teta3(degree) settlement(x) settlement(y) settlement(z)    
+1     -37.5       0      200          0          0      11.224972160321800e3       84.888910304711300          27.0171232178502           116.4511990993410               0            0              0
+2      37.5       0      200          0          0          11.18033988749890000e3       90              26.56505117707800            116.56505117707800                0            0              0
+3    -37.5    37.5      100          0          0          0.5e3        0              90            90                0            0              0
+4     37.5    37.5      100          0          0          0.5e3        0              90            90                0            0              0
+5     37.5   -37.5      100          0          0          0        0              0            0                0            0              0      
+6    -37.5   -37.5       100          0          0          0        0              0            0                0            0              0
+7     -100     100        0          1          0          0        0              0            0                0            0              0
+8      100     100        0          1          0          0        0              0            0                0            0              0
+9      100    -100        0          1          0          0        0              0            0                0            0              0
+10    -100    -100        0          1          0          0        0              0            0                0            0              0
+Member      first node     extreme node      A          E          alfa        tempruture       initial strain   
+1              1                2           .111       1e7        6.5e-6         0               0
+2              1                4           .111       1e7        6.5e-6         0               0 
+3              3                2           .111       1e7        6.5e-6         0               0
+4              1                5           .111       1e7        6.5e-6         0               0
+5              6                2           .111       1e7      6.5e-6         0               0
+6              4                2           3.55       1e7        6.5e-6         0               0
+7              5                2           3.55       1e7        6.5e-6         0               0
+8              1                3           3.55       1e7        6.5e-6         0               0
+9              1                6           3.55       1e7        6.5e-6         0               0
+10             3                6           .111       1e7        6.5e-6         0               0
+11             4                5           .111       1e7        6.5e-6         0               0
+12             3                4           1.62       1e7        6.5e-6         0               0
+13             5                6           1.62       1e7        6.5e-6         0               0
+14            10                3          .766       1e7        6.5e-6         0               0
+15             6                7           .766       1e7       6.5e-6         0               0 
+16             9                4           .766       1e7        6.5e-6         0               0
+17             8                5           .766       1e7        6.5e-6         0               0
+18             4                7           .602       1e7        6.5e-6         0               0
+19             3                8           .602       1e7        6.5e-6         0               0
+20             5               10           .602       1e7        6.5e-6         0               0
+21             6                9           .602       1e7        6.5e-6         0               0
+22             6               10           3.84       1e7        6.5e-6         0               0
+23             3                7           3.84       1e7        6.5e-6         0               0
+24             4                8           3.84       1e7        6.5e-6         0               0
+25             9                5           3.84       1e7        6.5e-6         0               0
+If you have roller support
+If your support can move in the plane in the cartesian space with (ax+by+cz=d) equation first insert 1 then insert a,b,c(R2=1)
+Node      a      b      c        
+If your support can move along a line in the cartesian space you must have 2 plane (ax+by+cz=d) & (a'x+b'y+c'z=d') that has it's intersection is the line(R2=2)
+Node      a      b      c       a'       b'      c'
