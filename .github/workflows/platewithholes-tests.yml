@@ -1,0 +1,28 @@
+name: PlateWithHoles tests
+
+on:
+  push:
+    paths:
+      - "PlateWithHoles/**"
+      - ".github/workflows/platewithholes-tests.yml"
+  pull_request:
+    paths:
+      - "PlateWithHoles/**"
+      - ".github/workflows/platewithholes-tests.yml"
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.10", "1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v2
+      - name: Run tests
+        run: julia --project=PlateWithHoles -e 'using Pkg; Pkg.test()'
